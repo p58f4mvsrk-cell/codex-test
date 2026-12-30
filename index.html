@@ -1,6 +1,6 @@
 <!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Heiztechnik | Lernwerkstatt</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f4f6f5;color:#132f38;font:16px/1.6 system-ui}header,section,nav,article{padding:22px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccd9d8}b,a,small{color:#006d65}small{font-weight:bold;letter-spacing:1px}main{display:grid;grid-template-columns:280px 1fr}article{background:white;border-radius:20px;margin-top:18px;padding:clamp(18px,4vw,48px)}button,input,select{font:inherit;border:1px solid #cfdcd9;padding:10px;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,a:hover{color:#008e81}button.active{background:#103b45;color:white}nav button,article button{width:100%;margin:4px 0;text-align:left}nav button{background:transparent;border:0}h1{font-size:clamp(26px,4vw,39px);line-height:1.15;letter-spacing:-1px;margin:12px 0 20px}h2{font-size:20px;margin-bottom:6px}p{margin-top:5px}figure{background:#102f3c;color:white;border-radius:16px;margin:22px 0;padding:14px}svg{width:100%;display:block}text{fill:white;font:16px system-ui}.flow{stroke-dasharray:3 20;animation:f 1.6s linear infinite;stroke-linecap:round}@keyframes f{to{stroke-dashoffset:-46}}.stop .flow{animation-play-state:paused}aside{background:#e5f5ee;padding:18px;border-left:4px solid #059582;margin:20px 0}label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input[type=range]{accent-color:#fba368;flex:1;min-width:100px}footer{margin-top:25px;font-size:14px}progress{accent-color:#00897c;width:100%}a{display:inline-block;margin:5px 16px 5px 0}#pause{font-size:13px;width:auto;background:transparent;color:white;padding:4px 10px}#feedback{padding:8px} @media(max-width:760px){main{display:block}nav{padding-bottom:0}#list{max-height:155px;overflow:auto}article{margin:12px}header{font-size:14px}}@media print{nav,button,header{display:none}main{display:block}figure{print-color-adjust:exact}}#case{background:#fff6e8;border:1px solid #f4d5a5;border-radius:16px;padding:clamp(14px,3vw,28px);margin:24px 0}#case small{color:#934219}#case h2{margin:4px 0;font-size:25px}blockquote{font-size:19px;font-weight:600;margin:12px 0;border-left:4px solid #ed955e;padding-left:14px}#case button{display:flex;gap:12px;padding:13px}#case button[aria-pressed=true]{border:2px solid #9a491d;background:#ffedd4}#case button.good{border-color:#00705a;background:#dcf6ef}#result:not(:empty){padding:14px 0}summary{cursor:pointer;font-weight:bold;color:#075b56;padding:12px 0}details{border-top:1px solid #ccd9d8}#draft{width:100%;padding:12px;font:inherit;border:1px solid #749999;border-radius:10px}#case a{font-size:14px}#caseProgress{font-size:14px}nav a{font-size:14px}.subLesson{margin:8px 0;padding:12px;background:white;border-radius:10px;border:1px solid #cfe1dd}.subLesson summary{cursor:pointer}.lessonPic{overflow:auto;padding:8px;background:#f5faf9;border-radius:12px}.lessonPic svg{display:block;width:100%;max-width:740px;min-width:500px;margin:auto}.lessonPic text{fill:#103943;font:600 16px system-ui}.traceLesson{animation:cRun 1.4s linear infinite}.haltTrace .traceLesson{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.traceLesson{animation:none}}.fach{background:#eff7f5;border:1px solid #c7dfdc;border-radius:12px;padding:14px;margin:10px 0}.fach summary{cursor:pointer;font-weight:700;color:#10454a}.fach ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:5px 25px;padding-left:22px}.fach li{overflow-wrap:anywhere}#toolPage input[type=search]{max-width:100%;padding:12px;border:1px solid teal;border-radius:8px;font:inherit}</style>
-<style>header{flex-wrap:wrap;gap:8px}#versionTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 22px;background:#dff1eb;font-size:14px}#versionTools button{padding:5px 13px;font-weight:600}#versionTools a{margin:0}#freshInfo{font-weight:bold}</style><header><strong>◉　HEIZTECHNIK　 /　 Lernwerkstatt</strong><span id=count></span></header><div id="versionTools"><b>Version 4.0</b><a href="#academy">Heizung · Gesamtanlage</a><a href="#themensammlung">TGA-Themensammlung</a><a href="#parts">Kategorien</a><a href="#library">Fachbibliothek</a><a href="#steps">Übungen</a><button type="button" id="freshBtn">Neu laden ↻</button><span id="freshInfo" role="status"></span></div>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f4f6f5;color:#132f38;font:16px/1.6 system-ui}header,section,nav,article{padding:22px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccd9d8}b,a,small{color:#006d65}small{font-weight:bold;letter-spacing:1px}main{display:grid;grid-template-columns:280px 1fr}article{background:white;border-radius:20px;margin-top:18px;padding:clamp(18px,4vw,48px)}button,input,select{font:inherit;border:1px solid #cfdcd9;padding:10px;border-radius:9px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,a:hover{color:#008e81}button.active{background:#103b45;color:white}nav button,article button{width:100%;margin:4px 0;text-align:left}nav button{background:transparent;border:0}h1{font-size:clamp(26px,4vw,39px);line-height:1.15;letter-spacing:-1px;margin:12px 0 20px}h2{font-size:20px;margin-bottom:6px}p{margin-top:5px}figure{background:#102f3c;color:white;border-radius:16px;margin:22px 0;padding:14px}svg{width:100%;display:block}text{fill:white;font:16px system-ui}.flow{stroke-dasharray:3 20;animation:f 1.6s linear infinite;stroke-linecap:round}@keyframes f{to{stroke-dashoffset:-46}}.stop .flow{animation-play-state:paused}aside{background:#e5f5ee;padding:18px;border-left:4px solid #059582;margin:20px 0}label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input[type=range]{accent-color:#fba368;flex:1;min-width:100px}footer{margin-top:25px;font-size:14px}progress{accent-color:#00897c;width:100%}a{display:inline-block;margin:5px 16px 5px 0}#pause{font-size:13px;width:auto;background:transparent;color:white;padding:4px 10px}#feedback{padding:8px} @media(max-width:760px){main{display:block}nav{padding-bottom:0}#list{max-height:155px;overflow:auto}article{margin:12px}header{font-size:14px}}@media print{nav,button,header{display:none}main{display:block}figure{print-color-adjust:exact}}#case{background:#fff6e8;border:1px solid #f4d5a5;border-radius:16px;padding:clamp(14px,3vw,28px);margin:24px 0}#case small{color:#934219}#case h2{margin:4px 0;font-size:25px}blockquote{font-size:19px;font-weight:600;margin:12px 0;border-left:4px solid #ed955e;padding-left:14px}#case button{display:flex;gap:12px;padding:13px}#case button[aria-pressed=true]{border:2px solid #9a491d;background:#ffedd4}#case button.good{border-color:#00705a;background:#dcf6ef}#result:not(:empty){padding:14px 0}summary{cursor:pointer;font-weight:bold;color:#075b56;padding:12px 0}details{border-top:1px solid #ccd9d8}#draft{width:100%;padding:12px;font:inherit;border:1px solid #749999;border-radius:10px}#case a{font-size:14px}#caseProgress{font-size:14px}nav a{font-size:14px}.distLab svg text{text-anchor:middle;fill:#123947;font-weight:600}.distLab{padding:10px;border:1px solid #c8dcd9;border-radius:12px;background:white}.distLab .lessonPic svg{min-width:655px;max-width:920px}.distLab .jumpRow button:first-child{background:#075e5a;color:white}.distLab .lessonPic{margin-bottom:10px}.distLab p{color:#103943}.subLesson{margin:8px 0;padding:12px;background:white;border-radius:10px;border:1px solid #cfe1dd}.subLesson summary{cursor:pointer}.lessonPic{overflow:auto;padding:8px;background:#f5faf9;border-radius:12px}.lessonPic svg{display:block;width:100%;max-width:740px;min-width:500px;margin:auto}.lessonPic text{fill:#103943;font:600 16px system-ui}.traceLesson{animation:cRun 1.4s linear infinite}.haltTrace .traceLesson{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.traceLesson{animation:none}}.fach{background:#eff7f5;border:1px solid #c7dfdc;border-radius:12px;padding:14px;margin:10px 0}.fach summary{cursor:pointer;font-weight:700;color:#10454a}.fach ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:5px 25px;padding-left:22px}.fach li{overflow-wrap:anywhere}#toolPage input[type=search]{max-width:100%;padding:12px;border:1px solid teal;border-radius:8px;font:inherit}</style>
+<style>header{flex-wrap:wrap;gap:8px}#versionTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 22px;background:#dff1eb;font-size:14px}#versionTools button{padding:5px 13px;font-weight:600}#versionTools a{margin:0}#freshInfo{font-weight:bold}</style><header><strong>◉　HEIZTECHNIK　 /　 Lernwerkstatt</strong><span id=count></span></header><div id="versionTools"><b>Version 4.1</b><a href="#academy">Heizung · Gesamtanlage</a><a href="#themensammlung">TGA-Themensammlung</a><a href="#parts">Kategorien</a><a href="#library">Fachbibliothek</a><a href="#steps">Übungen</a><button type="button" id="freshBtn">Neu laden ↻</button><span id="freshInfo" role="status"></span></div>
 <script>
 (function(){
 const btn=document.getElementById('freshBtn'),info=document.getElementById('freshInfo')
@@ -688,6 +688,105 @@ const pathways=[
 ['Feuerstätte','Abgasweg','Umgebung','Nach einem Kesseltausch ändern sich Abgastemperatur und Feuchte. Zum Projekt gehören deshalb die Daten des neuen Geräts und die fachliche Bewertung des vorhandenen Abgaswegs. Arbeiten an Feuerungs- und Abgasanlagen gehören in Fachhände.'],
 ['Raumlast','Auslegung','Anlagenplan','Für einen Raum mit 1,4 kW Heizlast sind bei 10 K rund 120 l/h erforderlich. Aus diesem Wert folgen die Auswahl der Heizfläche und der Rohrdimension. Erst danach lässt sich der Druckverlust des Fließwegs bewerten.'],
 ['Messwerte','Vergleich','Bewertung','Bei einer Jahresauswertung sind 18.000 statt 20.000 kWh erfasst. Das sind 10 % weniger. Vor einer Erfolgsmeldung müssen Wetter, Nutzungsdauer, Warmwasseranteil und Messgrenzen vergleichbar sein.']]
+const distCases=[
+['Einrohrheizung · Wohnungsring','Drei Heizkörper geben jeweils 1,16 kW ab. Bei 500 l/h sinkt die Ringtemperatur pro Heizkörper um 1.160 / (1,163 × 500) ≈ 2 K. Am ersten Abzweig fließen beispielsweise 150 l/h durch den Heizkörper und 350 l/h durch den Bypass. Die beiden Teilströme vereinigen sich vor dem nächsten Abzweig.','Schließe den ersten Heizkörper. Bei konstantem Ringstrom und unveränderter Leistung der übrigen Heizkörper erreicht das Wasser den zweiten jetzt mit 60 statt 58 °C. Der Bypass erhält den Umlauf.','Ersten Heizkörper schließen','Ersten Heizkörper öffnen'],
+['Zweirohrheizung · Drei Zimmer','Die berechneten Volumenströme von Bad, Büro und Wohnzimmer sind 80, 120 und 200 l/h. Zusammen ergeben sie 400 l/h. Bei 10 K Spreizung transportiert die Hauptleitung 4,65 kW. Jeder Zweig erhält bei vernachlässigten Leitungsverlusten denselben Vorlauf.','Bei Sonne schließt das Büroventil. Sind die anderen Zweige druckunabhängig geregelt, bleiben 280 l/h. Ohne Differenzdruckregelung können sich die übrigen Teilströme ändern.','Büroventil schließen','Büroventil öffnen'],
+['Dreirohrsystem · Hotel','In dieser Variante beziehen zwei Räume je 100 l/h aus unterschiedlichen Vorläufen. Aus dem Heizregister kommen 35 °C zurück, aus dem Kühlregister 15 °C. Die gemeinsame Leitung führt 200 l/h mit (35 + 15) / 2 = 25 °C.','Bei reinem Heizbetrieb entfällt die Vermischung. Im Mischbetrieb muss die Zentrale den gemeinsamen Rücklauf sowohl wieder erwärmen als auch abkühlen. Das erklärt den energetischen Nachteil.','Kühlung abschalten','Kühlung zuschalten'],
+['Vierrohrsystem · Bürogebäude','Am Morgen heizt die Nordseite mit 45/35 °C, während die Südseite mit 7/15 °C gekühlt wird. Bei je 100 l/h beträgt die Heizleistung 1,16 kW und die Kühlleistung 0,93 kW. Die Rückläufe bleiben getrennt.','Wechsle die Südzone auf Heizen. Je ein Umschaltventil auf Vor- und Rücklaufseite ordnet das Register demselben Kreis zu. In der Darstellung ist nur der aktive Weg farbig.','Südseite heizen','Südseite kühlen'],
+['Perpendikel-Heizung · Hallenring','In einer Halle wechselt die Umlaufrichtung in zwei gleich langen Zeitabschnitten. Verlieren drei Heizflächen je 3 K, erreicht die linke Fläche zuerst 60 °C und im zweiten Abschnitt 54 °C. Im Mittel erhält sie 57 °C, ebenso die rechte.','Wechsle die Phase. Die mittlere Fläche bleibt in beiden Richtungen an zweiter Stelle. Die Darstellung zeigt eingeschwungene Zustände ohne die Verzögerung beim Umschalten.','Richtung umkehren','Ursprungsrichtung'],
+['Tichelmann-System · Drei gleiche Register','Die Vorlaufwege messen 5, 15 und 25 m. Zum Rücklauf-Sammelpunkt kommen in umgekehrter Zuordnung 25, 15 und 5 m hinzu. Jeder Weg umfasst damit 30 m zuzüglich gemeinsamer Leitungen und des Registers.','Schalte zum direkten Rücklauf um. Jetzt entstehen Wege von 10, 30 und 50 m. Gleiche Längen allein garantieren keinen gleichen Durchfluss. Auch Rohrquerschnitte, Armaturen und Teilströme zählen.','Direkten Rücklauf vergleichen','Tichelmann anzeigen'],
+['Schwerkraftheizung · Altbau','Bei 6 m Höhenunterschied zwischen Heizkörper- und Kesselmitte und angenäherten Dichten von 983 und 972 kg/m³ beträgt der Antriebsdruck 9,81 × 6 × 11 ≈ 647 Pa. Das sind nur 6,5 mbar.','Halbiere die wirksame Höhe. Der Antriebsdruck halbiert sich bei gleichen Temperaturen ebenfalls. Der Volumenstrom sinkt abhängig vom Rohrwiderstand. Die Animationsgeschwindigkeit ist qualitativ.','Auf 3 m absenken','Auf 6 m anheben'],
+['Obere Verteilung · Dachgeschoss','Der Vorlauf steigt zuerst zum Dach. Zwei Fallstränge versorgen je eine Heizfläche. Bei 140 und 100 l/h führt die Steigleitung 240 l/h. Hinter dem ersten Abzweig bleiben im Dachverteiler noch 100 l/h.','Blende den Weg zum hinteren Heizkörper einzeln ein. Die lange warme Dachleitung liegt im Beispiel außerhalb der beheizten Hülle. Bei angenommenen 8 W/m gehen auf 15 m rund 120 W verloren.','Hinteren Weg verfolgen','Beide Wege zeigen'],
+['Untere Verteilung · Keller','Beide Hauptleitungen liegen im Keller. Strang A führt 180 l/h, Strang B 120 l/h. Bei 15 K Spreizung ergibt das gemeinsam 5,23 kW. Anders als bei der oberen Verteilung steigt das Wasser erst am zugehörigen Strang auf.','Schließe Strang A im Modell. Bei konstant geregeltem Strang B sinkt der Gesamtstrom auf 120 l/h. Wird nur die linke Wohnung kalt, lässt sich die Suche auf diesen Strang eingrenzen.','Strang A absperren','Strang A öffnen'],
+['Rohrleitungssysteme · Verzweigtes Netz','Im Flur teilen sich 360 l/h in 240 l/h für das Wohnzimmer und 120 l/h für das Bad. Bei 16 mm Innendurchmesser beträgt die Geschwindigkeit vor dem Abzweig rund 0,50 m/s. Sie ergibt sich aus Volumenstrom geteilt durch freie Querschnittsfläche.','Wähle 12 mm für dieselbe Wassermenge. Die Geschwindigkeit steigt auf rund 0,88 m/s. Der kleinere Durchmesser erhöht die Reibungsverluste. Die Zweige bleiben unverändert.','Hauptleitung innen 12 mm','Hauptleitung innen 16 mm'],
+['Strangschema · Mehrfamilienhaus','Im Erdgeschoss benötigt der Heizkörper 100 l/h, im ersten Obergeschoss 80 l/h und ganz oben 60 l/h. Von unten nach oben führt der Vorlauf deshalb zuerst 240, dann 140 und zuletzt 60 l/h. Im Rücklauf werden die Teilströme wieder gesammelt.','Verfolge den Weg zum obersten Heizkörper. Bei 9 kPa Vorlaufverlust, 12 kPa für Ventil und Heizkörper und 7 kPa Rücklaufverlust ergibt dieser Weg 28 kPa. Für die Pumpenauswahl sind auch die übrigen Wege zu vergleichen.','Weg zum 2. OG markieren','Alle Geschosse zeigen']]
+function distGraphic(j,on=false){
+const [title,example,why,act,undo]=distCases[j],red='#bb402c',blue='#11649a',cool='#087c82',ink='#153b48',gray='#b3c5ca',orange='#ae6017'
+let bg='',pipes='',marks='',notes='',state='',legend='Rot · Vorlauf　 Blau · Rücklauf　 Grau · inaktiv oder ausgeblendet'
+function txt(x,y,t,size=16){notes+='<text x="'+x+'" y="'+y+'" style="font-size:'+size+'px">'+t+'</text>'}
+function box(x,y,w,h,fill='#e3f0ef'){marks+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" stroke="'+ink+'" stroke-width="2" fill="'+fill+'"/>'}
+function rad(x,y,off=false){box(x-42,y-20,84,40,off?'#e4e9ec':'#fff2dc');for(let a=-30;a<=30;a+=10)marks+='<path d="M'+(x+a)+' '+(y-13)+'v26" stroke="'+ink+'" stroke-width="3"/>'}
+function path(d,c,off=false,w=8){pipes+='<path d="'+d+'" stroke="'+(off?gray:c)+'" stroke-width="'+w+'"/>';if(!off)pipes+='<path class="traceLesson" d="'+d+'" stroke="#fff" stroke-width="3" stroke-dasharray="7 17"/>'}
+function dot(x,y,c=ink){marks+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'}
+function unit(x,y,t){box(x-56,y-24,112,48);txt(x,y+6,t)}
+function floor(y,name){bg+='<path d="M12 '+y+'H748" stroke="#cfdddf" stroke-width="3"/>';txt(55,y-12,name)}
+if(j===0){
+unit(78,211,'Kessel');path('M78 187V164H194',red)
+for(let n=0;n<3;n++){
+let x=244+175*n,off=on&&!n
+path('M'+(x-50)+' 164v-74h100v74',red,off);path('M'+(x-50)+' 164h100',orange);path('M'+(x+50)+' 164h'+(n===2?60:75),red)
+rad(x,90,off);dot(x-50,164);dot(x+50,164);txt(x,49,off?'Ventil zu':'HK '+(n+1)+' · '+(60-2*n+(on?2:0))+' °C');txt(x,196,'Bypass');txt(x,225,off?'500 l/h':'350 l/h')}
+path('M704 164V273H78V235',blue);txt(382,303,'← 500 l/h · '+(on?56:54)+' °C');state='Ringtemperatur nach jedem Abzweig · '+(on?'60 → 58 → 56':'58 → 56 → 54')+' °C'
+}else if(j===1||j===5){
+unit(83,166,'Erzeuger');path('M83 142V51H632',red);txt(370,30,'Vorlauf →')
+let rev=j===5&&!on
+for(let n=0;n<3;n++){let x=208+n*212,off=j===1&&on&&n===1
+path('M'+x+' 51V146',red,off);path('M'+x+' 164V239',blue,off);dot(x,51);dot(x,239);rad(x,155,off)
+txt(x+55,94,j===5?[5,15,25][n]+' m':['Bad','Büro','Wohnen'][n]);txt(x+54,212,j===5?(rev?[25,15,5]:[5,15,25])[n]+' m':(off?'zu':[80,120,200][n]+' l/h'))}
+path(rev?'M208 239H712V294H83V190':'M632 239H83V190',blue)
+txt(371,270,rev?'Rücklauf sammelt nach rechts →':'← Direkter Rücklauf')
+state=j===5?(rev?'Weglängen · 30 / 30 / 30 m':'Weglängen · 10 / 30 / 50 m'):'Summe der drei Zweige · '+(on?280:400)+' l/h'
+}else if(j===2||j===3){
+let four=j===3
+unit(86,63,'Heizen');unit(86,263,'Kühlen')
+path('M142 63H333V126',red);path('M142 263H590V200',cool,on)
+if(four){
+path('M333 126H266V17H86V39',orange)
+path('M590 200H680V307H86V287',blue,on)
+path('M333 63H650V200H590',red,!on)
+path('M590 200V17H266',orange,!on)
+dot(333,63);dot(266,17)
+txt(194,39,'35 °C zurück');txt(338,297,on?'Kühlung aus':'15 °C zurück')
+}else{
+path('M333 126V163H86',orange);path('M86 163V87',orange);path('M86 163V239',orange,on);dot(86,163)
+path('M590 200V163H333',orange,on);dot(333,163)
+txt(278,199,'Gemeinsamer Rücklauf · '+(on?35:25)+' °C')}
+rad(333,126);rad(590,200,on&&!four);txt(408,131,'Nord');txt(477,207,'Süd');txt(204,88,'45 °C');txt(218,247,on?'aus':'7 °C')
+legend=four?'Rot / Ocker · Heizkreis　 Türkis / Blau · Kühlkreis　 Grau · inaktiv':'Rot · Heizen　 Türkis · Kühlen　 Ocker · gemeinsamer Rücklauf'
+state=four?(on?'Beide Zonen heizen':'Zwei getrennte Rückläufe'):(on?'Nur Heizbetrieb':'Mischbetrieb · 200 l/h')
+}else if(j===4){
+unit(104,168,'Umschalter');path('M104 144V79H702V253H104V192',on?gray:red,on);if(on)path('M104 192V253H702V79H104V144',red)
+for(let n=0;n<3;n++){let x=262+165*n;rad(x,79);txt(x,38,['A','B','C'][n]+' · '+(on?54+3*n:60-3*n)+' °C')}
+txt(400,165,on?'← C zuerst, dann B und A':'A zuerst, dann B und C →',21);txt(400,204,'Rückkehr zur Umschaltung · 51 °C');legend='Rot · aktiver Ring mit drei Heizflächen in Reihe';state=on?'Phase 2 · gegen den Uhrzeigersinn':'Phase 1 · im Uhrzeigersinn'
+}else if(j===6){
+let y=on?154:54
+unit(355,254,'Kessel');rad(355,y)
+path('M299 254H159V'+y+'H313',red);path('M397 '+y+'H551V254H411',blue)
+txt(355,y-30,'Heizkörper');txt(97,202,'80 °C ↑');txt(613,202,'60 °C ↓')
+bg+='<path d="M629 '+y+'H686V254H629" fill="none" stroke="#60767e" stroke-width="2"/>'
+txt(712,(y+254)/2+4,on?'3 m':'6 m');txt(355,302,'Dichteunterschied · 11 kg/m³')
+state='Natürlicher Antriebsdruck · '+(on?'324':'647')+' Pa'
+}else if(j===7||j===8){
+let top=j===7
+floor(68,top?'Dach':'DG');floor(222,'Keller ↓');unit(92,272,'Kessel')
+if(top)path('M92 248V34H630V151',red)
+else path('M148 272H630V151',red)
+for(let n=0;n<2;n++){let x=313+337*n,off=on&&!n
+if(!n){path(top?'M293 34V151':'M293 272V151',red,off);dot(293,top?34:272)}
+path('M'+(x-20)+' 151h20',red,off);rad(x,151,off)
+path('M'+(x+20)+' 151V304',blue,off);txt(x,111,'Strang '+(n?'B':'A'));txt(x,204,off?(top?'ausgeblendet':'gesperrt'):(top?[140,100]:[180,120])[n]+' l/h')}
+path('M670 304H92V296',blue);dot(333,304);txt(460,top?24:259,top?'Dachverteiler →':'Kellerverteiler →')
+state=top?(on?'Markierter Weg · 100 l/h':'Steigleitung · 240 l/h'):'Kellerleitung · '+(on?120:300)+' l/h'
+}else if(j===9){
+unit(82,159,'Zentrale');path('M138 148H355',red,false,on?9:15);path('M355 148V54H616V80',red,false,10);path('M355 148V218H616V244',red,false,6)
+path('M616 80H705V296H82V183',blue);path('M616 244H705',blue);dot(355,148);dot(705,244);rad(616,80);rad(616,244)
+txt(518,31,'Wohnzimmer · 240 l/h');txt(529,200,'Bad · 120 l/h');txt(241,118,'360 l/h →');txt(241,188,'Innen-Ø '+(on?12:16)+' mm')
+state='Geschwindigkeit im Hauptrohr · '+(on?'0,88':'0,50')+' m/s'
+}else{
+unit(116,277,'Zentrale')
+for(let n=0;n<3;n++){
+let y=45+n*79,off=on&&n>0
+floor(y+37,['2. OG','1. OG','EG'][n]);path('M240 '+(n===2?267:y+79)+'V'+y+'H461',red);path('M461 '+y+'H657V'+(n===2?292:y+79),blue)
+if(off){path('M240 '+y+'H657',blue,true,10)}
+rad(461,y,off);dot(240,y);dot(657,y);txt(166,y+27,[60,140,240][n]+' l/h');txt(550,y-12,[60,80,100][n]+' l/h')}
+path('M172 267H240',red);path('M657 292H172',blue);state=on?'Markierter Weg zum 2. OG · 28 kPa':'Steigstrang · 240 l/h gesamt'
+}
+return '<div class="distLab"><div class="lessonPic"><svg viewBox="0 0 760 326" role="img" aria-label="'+title+' · '+state+'">'+bg+'<g fill="none" stroke-linejoin="round">'+pipes+'</g>'+marks+notes+'</svg></div><small>'+legend+'</small><p aria-live="polite"><b>'+state+'</b></p><div class="jumpRow"><button onclick="this.closest(\'.distLab\').outerHTML=distGraphic('+j+','+(!on)+')">'+(on?undo:act)+'</button><button onclick="this.textContent=this.closest(\'.distLab\').classList.toggle(\'haltTrace\')?\'Animation starten\':\'Animation pausieren\'">Animation pausieren</button></div></div>'
+}
+function distLesson(j){
+let [title,example,why]=distCases[j]
+return distGraphic(j)+'<h4>'+title+'</h4><p>'+example+'</p><h4>Was verändert sich?</h4><p>'+why+'</p><small>Eigenes Funktionsschema · vereinfachte Beispielwerte · Anschlüsse und Armaturen schematisch. Kreuzungen ohne Punkt sind nicht verbunden.</small>'
+}
 function learnPic(i,j){
 let [a,b,c]=pathways[i],title=katalog[0][1][i][j+1],g=''
 function lab(x,y,t){g+='<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'}
@@ -699,22 +798,8 @@ pipe('M42 130V40H597V86');pipe('M597 86V130H42',blue)
 if(split)pipe('M315 130V40',blue)
 g+='<circle cx="442" cy="40" r="20" fill="#fff" stroke="#154457" stroke-width="3"/><path d="M433 28L457 40L433 52Z" fill="#154457"/><path d="M299 27V53L331 27V53Z" fill="#fff" stroke="#154457" stroke-width="3"/><rect x="573" y="62" width="48" height="48" rx="6" fill="#d2e7ec" stroke="#154457"/>'
 lab(442,88,'Pumpe');lab(158,88,split?'Beimischung ↑':'Heizkreis');lab(315,159,title)
-}else if(i===7){
-let ring=j===0||j===4
-if(ring){
-pipe('M30 80H616V141H30',blue);pipe('M30 80H616')
-for(let x of [115,300,485])pipe('M'+x+' 80v-38h55v38')
-lab(314,116,j===4?'Ring mit periodischer Umkehr ↔':'Ring mit drei Heizkörperzweigen →')
-}else if(j===2||j===3){
-let lines=j===2?['Heizvorlauf','Kühlvorlauf','Gemeinsamer Rücklauf']:['Heizvorlauf','Heizrücklauf','Kühlvorlauf','Kühlrücklauf']
-lines.forEach((t,n)=>{let y=27+n*36;lab(136,y+5,t);pipe(t.includes('rück')||t.includes('Rück')?'M610 '+y+'H280':'M280 '+y+'H610',t.includes('Kühl')?blue:'#b94d2b')})
-}else{
-let low=j===8,top=low?117:36,bot=low?146:123
-pipe('M30 '+top+'H560');pipe(j===5?'M120 123H600V155H30':'M560 '+bot+'H30',blue)
-for(let x of [120,310,500]){pipe('M'+x+' '+top+'V73');pipe('M'+x+' 73h36V'+bot,blue);g+='<rect x="'+(x-12)+'" y="58" width="60" height="32" fill="#d8e9ed" stroke="#154457"/>'}
-lab(325,19,low?'Beide Hauptleitungen unten':j===5?'Erster Zulauf · längster Rückweg':'Parallele Heizflächen')
-}
-}else if(i===11){
+}else if(i===7)return distGraphic(j)
+else if(i===11){
 pipe('M35 48H242');pipe('M395 48H602');pipe('M602 127H394',blue);pipe('M242 127H35',blue)
 for(let n=0;n<3;n++)g+='<rect x="236" y="'+(22+43*n)+'" width="164" height="43" rx="8" fill="'+['#f5b69a','#f7dec5','#b4d9ef'][n]+'"/>'
 lab(130,87,a);lab(318,92,b);lab(507,87,c)
@@ -728,8 +813,8 @@ function subLesson(i,j,full=false){
 let family=Object.keys(ordnung).find(k=>ordnung[k].includes(i)),title=katalog[0][1][i][j+1],links=i===9&&j===6?[1,5]:i===9&&j===7?[2,3]:i===10&&j===4?[2,3]:i===10&&j===5?[2,4]:i===9&&j===0?[0,1,2,3,4,5]:i===10&&j===0?[0]:[]
 let nav=links.map(n=>'<a href="#kreis-'+n+'">'+cNames[n]+' →</a>').join('')
 if(['pumpengruppen','abgabe'].includes(family))nav+='<a href="#schaltungen">Alle Grundschaltungen →</a>'
-let body='<p>'+lessonFacts[i][j]+'</p>'+learnPic(i,j)+'<h4>Anwendungsbeispiel · '+katalog[0][1][i][0]+'</h4><p>'+pathways[i][3]+'</p><div class="jumpRow">'+nav+'<a href="#'+einstieg[i]+'">Zum Praxisbeispiel der Baugruppe →</a></div>'
-return full?'<div class="jumpRow"><a href="#'+family+'-'+i+'">← Zurück zu '+katalog[0][1][i][0]+'</a></div><h2>'+title+'</h2>'+body+'<h3>Im Zusammenhang</h3><p>'+einblick[i]+'</p>':'<details class="subLesson"><summary>'+title+'</summary>'+body+'<a href="#wissen-'+i+'-'+j+'">Detailansicht öffnen →</a></details>'
+let body='<p>'+lessonFacts[i][j]+'</p>'+(i===7?distLesson(j):learnPic(i,j)+'<h4>Anwendungsbeispiel · '+katalog[0][1][i][0]+'</h4><p>'+pathways[i][3]+'</p>')+'<div class="jumpRow">'+nav+'<a href="#'+einstieg[i]+'">Zum Praxisbeispiel der Baugruppe →</a></div>'
+return full?'<div class="jumpRow"><a href="#'+family+'-'+i+'">← Zurück zu '+katalog[0][1][i][0]+'</a></div><h2>'+title+'</h2>'+body+(i===7?'<a href="#pumpengruppen-7">← Alle Verteilungsarten</a>':'<h3>Im Zusammenhang</h3><p>'+einblick[i]+'</p>'):'<details class="subLesson"><summary>'+title+'</summary>'+body+'<a href="#wissen-'+i+'-'+j+'">Detailansicht öffnen →</a></details>'
 }
 function storageText(n){
 const a=storageLessons[n]
