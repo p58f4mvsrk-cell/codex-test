@@ -1,0 +1,125 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kältekreislauf · Lernwerkstatt</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 18px 40px;background:#eff5f3;color:#143942;font:16px/1.55 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #c1d7d4}a,small,b{color:#006958}small{font-weight:750;letter-spacing:1.6px}a{text-underline-offset:4px}h1,h2,h3{line-height:1.14;margin:10px 0}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.04em}h2{font-size:clamp(23px,4vw,33px)}p{margin:8px 0 15px}section{margin:18px 0;background:white;padding:clamp(14px,3vw,32px);border-radius:20px;scroll-margin:10px}button,nav a{font:inherit;font-weight:600;background:white;color:#184453;border:1px solid #bad3cf;border-radius:10px;padding:9px 13px;cursor:pointer;margin:3px 4px 3px 0;text-decoration:none}button:hover,nav a:hover{border-color:teal;background:#daf2ea}button[aria-pressed=true],.action{background:#005e58;color:white}button:disabled{opacity:.55;cursor:default}nav{justify-content:flex-start;gap:3px}figure{background:#102e3b;padding:12px;border-radius:16px;margin:12px 0;color:#e2f5f2;overflow:auto}svg{display:block;width:100%;min-width:560px}svg text{fill:white;text-anchor:middle;font:17px system-ui}svg .strong{font-weight:700;font-size:19px}figcaption{padding:5px 12px;font-size:14px}.grid,.meter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.meter div,aside,.soft{padding:15px;background:#e8f4f1;border-radius:12px}aside{margin:12px 0;border-left:4px solid #159d88}.meter strong{font-size:22px;display:block}.meter span{font-size:14px}label{display:block;font-weight:600;padding:9px 0}output{float:right;color:#006554}input{width:100%;accent-color:#008576}summary{cursor:pointer;color:#006856;font-weight:bold;padding:10px 0}details{border-top:1px solid #d5e1df;margin:12px 0}.note{font-size:14px;color:#496167}.flow{stroke-dasharray:3 21;stroke-linecap:round;animation:travel 1.8s linear infinite}@keyframes travel{to{stroke-dashoffset:-48}}.paused .flow{animation-play-state:paused}.focus{filter:drop-shadow(0 0 7px #95fae5)}.freeze{animation:fan 2s linear infinite;transform-origin:147px 137px}@keyframes fan{to{transform:rotate(360deg)}}.paused .freeze{animation-play-state:paused}#review button{display:block;text-align:left;width:100%}footer{font-size:14px}footer a{display:inline-block;margin:4px}#kp figure svg{min-width:505px} @media(max-width:600px){body{padding:0 8px}figure{padding:7px}.meter{grid-template-columns:1fr 1fr}.meter div{padding:9px}.meter strong{font-size:17px}nav a,button{font-size:14px}}
+</style>
+<header><a href="index.html#parts">← Zurück zum Heizraum</a><strong>HEIZTECHNIK　 /　 Lernwerkstatt</strong><button id="pause" onclick="pauseAll()">Animationen pausieren</button></header>
+<section><small>WÄRMEERZEUGER　 /　 WÄRMEPUMPE</small><h1>Der Kältekreislauf</h1>
+<p>Wie werden aus 2 °C Außenluft 35 °C warmes Heizwasser? Ein Kältemittel nimmt bei niedrigem Druck Wärme auf. Mit elektrischer Arbeit hebt der Verdichter Druck und Temperatur an. Jetzt kann das Kältemittel Wärme an das Heizwasser abgeben.</p>
+<nav><a href="#kreis">01 Kältekreislauf</a><a href="#druck">02 Messwerte</a><a href="#kp">03 Verdichter</a><a href="#eis">04 Abtauung</a><a href="#review">05 Selbsttest</a></nav>
+</section>
+<section id="kreis"><small>01　 /　 DER WEG DER WÄRME</small><h2>Ein Stoff, vier Stationen</h2><p>Wähle ein Bauteil. Die Punkte folgen dem Kältemittel. Luft und Heizwasser bleiben außerhalb des geschlossenen Kreises.</p><div id="steps"></div>
+<figure><svg id="loop" viewBox="0 0 860 396" role="img" aria-label="Kreis aus Verdampfer, Verdichter, Verflüssiger und Expansionsventil"></svg><figcaption>Dampf · einzelne Punkte　 Flüssigkeit · dichter Strom　 Gemisch · wechselnde Blasen. Symbolische Darstellung ohne Mengenmaßstab.</figcaption></figure>
+<aside id="explain" aria-live="polite"></aside>
+<div class="row"><button onclick="show((stage+3)%4)">← Zurück</button><button class="action" onclick="show((stage+1)%4)">Nächste Station →</button></div>
+<details><summary>Warum wird eine kalte Oberfläche noch kälter als die Außenluft?</summary><p>Der Verdichter saugt Dampf aus dem Verdampfer ab. Das Expansionsventil begrenzt den Nachstrom aus der Hochdruckseite. Bei diesem niedrigen Druck siedet das Kältemittel schon unterhalb der Lufttemperatur. So fließt Wärme aus der Luft zum Kältemittel. Im Verflüssiger muss das Kältemittel dagegen wärmer sein als das zu erwärmende Wasser.</p></details></section>
+<section id="druck"><small>02　 /　 MESSPLATZ R290</small><h2>Was macht der Druck mit dem Siedepunkt?</h2>
+<p>Stelle die Verdampfungs- und Verflüssigungstemperatur des Kältemittels ein. Die Drücke in der Grafik und die Anzeigen darunter ändern sich gemeinsam.</p>
+<button onclick="preset(-5,40)">Milder Tag</button><button onclick="preset(-15,40)">Kalte Quelle</button><button onclick="preset(-5,55)">Höhere Heiztemperatur</button>
+<div class="grid"><label>Verdampfung <output id="evT"></output><input type="range" min="-20" max="5" value="-5" id="ev" oninput="readings()"></label><label>Verflüssigung <output id="coT"></output><input type="range" min="30" max="60" value="40" id="co" oninput="readings()"></label></div>
+<div id="gauges" class="meter" aria-live="polite"></div><figure><svg id="bars" viewBox="0 0 820 175" role="img" aria-label="Niederdruck und Hochdruck in bar absolut auf gemeinsamer Skala"></svg></figure><p id="result"></p>
+<div class="grid"><div class="soft"><b>Überhitzung</b><p>Nach dem Verdampfen erwärmt sich der Dampf weiter. Im Beispiel kommen 5 K hinzu. Das ergibt am Verdichtereintritt <strong id="suction"></strong>.</p></div><div class="soft"><b>Unterkühlung</b><p>Nach dem Verflüssigen kühlt die Flüssigkeit weiter ab. Für das Beispiel ziehen wir 3 K ab. Vor dem Expansionsventil sind es <strong id="liquid"></strong>.</p></div></div>
+<details><summary>Rechenweg und Grenzen des Modells</summary><p>Für Propan gilt näherungsweise log₁₀(p) = A − B / (T + C), T in Kelvin, p in bar absolut. NIST-Koeffizienten für die kalte Seite (3,98292 / 819,296 / −24,417) und warme Seite (4,53678 / 1149,36 / 24,906). Druckverluste sind vernachlässigt. Für das Druckverhältnis zählen Absolutdrücke. Ein Manometer mit Umgebungsbezug zeigt bei 1 bar Umgebungsdruck ungefähr 1 bar weniger an.</p><p>Die Heißgastemperatur hinter dem Verdichter hängt auch von Eintrittszustand und Verdichterwirkungsgrad ab. Sie lässt sich nicht aus der Sättigungstemperatur allein bestimmen. Die gezeigten Werte sind Lernbeispiele, keine Einstell- oder Servicevorgaben.</p></details>
+</section>
+<section id="kp"><small>03　 /　 EIGENE SCHNITTZEICHNUNGEN</small><h2>Wie wird der Dampf verdichtet?</h2><p>Vergleiche zwei Bauarten. Lass die Bewegung laufen oder untersuche mit dem Schieberegler eine einzelne Wellenstellung.</p>
+<div id="kinds"></div><figure><svg id="machine" viewBox="0 0 740 375" role="img" aria-label="Beweglicher Prinzipschnitt des gewählten Verdichters"></svg><figcaption id="caption"></figcaption></figure>
+<button id="play" onclick="runMotor()">Anhalten</button><button onclick="turnBy(90)">90° weiter</button><label>Wellenstellung <output id="angle"></output><input id="wheel" type="range" min="0" max="359" value="0" oninput="manual()"></label><div id="motorNote"></div>
+<p class="note">Prinzipdarstellungen in Zeitlupe. Ventilzeitpunkte, Spaltmaße und Geometrien sind vereinfacht.</p></section>
+<section id="eis"><small>04　 /　 LUFT/WASSER-WÄRMEPUMPE</small><h2>Wenn die Lamellen vereisen</h2><p>Bei feuchter Luft kann sich am kalten Außenwärmeübertrager Reif bilden. Er behindert Luftströmung und Wärmeübergang. Spiele eine aktive Abtauung durch Kreislaufumkehr durch.</p>
+<div class="grid"><label>Außenluft <output id="airO"></output><input type="range" min="-6" max="12" value="2" id="air" oninput="resetIce()"></label><label>Relative Luftfeuchte <output id="humO"></output><input type="range" min="35" max="100" value="90" id="hum" oninput="resetIce()"></label></div>
+<button onclick="weather(2,90)">Feucht · +2 °C</button><button onclick="weather(2,40)">Trocken · +2 °C</button><button onclick="weather(10,90)">Mild · +10 °C</button>
+<figure><svg id="icePic" viewBox="0 0 820 290" role="img" aria-label="Luftwärmeübertrager mit veränderlicher Reifschicht, Ventilator und umkehrbarem Wärmefluss"></svg><figcaption id="iceState"></figcaption></figure>
+<button id="auto" class="action" onclick="autoIce()">Ablauf starten</button><button onclick="iceRun=false;iceStep()">Ein Schritt</button><button id="thaw" onclick="thawNow()">Abtauphase zeigen</button><button onclick="resetIce()">Neu beginnen</button>
+<div id="iceExplain" aria-live="polite"></div><details><summary>Was ist hier vereinfacht?</summary><p>Das Modell nimmt eine Lamellentemperatur 6 K unter Außenluft an und schätzt den Taupunkt mit der Magnus-Formel. Für Reif nutzt es als Näherung eine Lamelle unter 0 °C und unter dem Taupunkt. Tatsächlich spielen unter anderem Frostpunkt, Luftdurchsatz und Betriebszustand eine Rolle. Der Reifbalken zeigt einen Lernfortschritt im simulierten Zyklus. Schwellen und Schritte sind frei gewählt und entsprechen keiner konkreten Regelung oder Zeitdauer.</p></details>
+<h3>Woher kommt die Abtauenergie?</h3><p>Bei der Kreislaufumkehr lenkt ein Umschaltventil das Heißgas zum Außenwärmeübertrager. Der Verdichter behält seine Förderrichtung. Die Wasserseite liefert zusammen mit der Verdichterarbeit Energie zum Schmelzen. Bei dieser Variante steht der Außenventilator während des Abtauens still.</p>
+<aside><b>Rechenbeispiel</b><br>Entzieht die Wärmepumpe dem Heizkreis fünf Minuten lang 3 kW, sind das 0,25 kWh. Bei 100 Litern vollständig durchmischtem Wasser entspricht das rund 2,15 K Abkühlung ohne Nachladung. Zusätzliche Verdichterarbeit erhöht die am Außengerät abgegebene Wärme.</aside>
+<p><b>Vor Ort</b> · Bei einem kurzen Dampfschleier nach der Abtauung zuerst den Betriebszustand prüfen. Bleibt die Fläche vereist, dokumentiere Wetter, Meldungen, sichtbaren Luftweg und Kondensatablauf für den Fachbetrieb.</p></section>
+<section id="review"><small>05　 /　 SELBSTTEST</small><h2>Kannst du den Kreislauf erklären?</h2><div id="quiz"></div><aside id="answer" aria-live="polite">Wähle eine Antwort.</aside><a href="index.html#parts">← Zurück zu den Baugruppen</a></section>
+<footer><b>Quellen und Modellgrenzen</b><br><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&Mask=4#Thermo-Phase">NIST · Propan</a> · <a href="https://www.waermepumpe.de/fileadmin/user_upload/Leitfaden_Waermepumpe_Energieagentur_NRW.pdf#page=6">Energieagentur NRW · Kreisprozess</a> · <a href="https://www.copeland.com/en-us/products-solutions/compression-technologies-systems/scroll-compressors">Copeland · Scrolltechnik</a> · <a href="https://community.viessmann.de/t5/Waermepumpe-Hybridsysteme/Gut-zu-wissen-die-Abtauung-von-Vitocal-2xx-S-2xx-A-Geraeten/m-p/305892">Viessmann · Abtauvarianten</a><p>Alle Grafiken sind eigene Lernmodelle. R290 ist brennbar. Arbeiten am Kältekreis gehören in qualifizierte Fachhände.</p></footer>
+<script>const $=id=>document.getElementById(id),fmt=(x,n=1)=>x.toLocaleString('de-DE',{maximumFractionDigits:n}),red='#ff9565',blue='#6acafd',mint='#75e6c3',gold='#ffd276'
+const txt=(x,y,t,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+t+'</text>',rect=(x,y,w,h,c,r=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',path=(d,c,w,cls='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" class="'+cls+'"/>'
+const choices=(id,arr,k,fun)=>$(id).innerHTML=arr.map((t,i)=>'<button aria-pressed="'+(k===i)+'" onclick="'+fun+'('+i+')">'+t+'</button>').join('')
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,stage=0,kind=0,spin=!paused,angle=0,iceRun=false
+const names=['Verdampfer','Verdichter','Verflüssiger','Expansionsventil'],notes=[
+'Bei niedrigem Druck siedet das Kältemittel. Die flüssigen Anteile nehmen Wärme aus der Luft auf und verdampfen. Zum Verdichter strömt leicht überhitzter Dampf.',
+'Der Motor treibt den Verdichter an. Das Volumen einer eingeschlossenen Dampfmenge sinkt. Druck und Temperatur steigen. Der Dampf bleibt gasförmig.',
+'Heißer Dampf gibt Wärme an das Heizwasser ab. Er kühlt zunächst ab, kondensiert und verlässt den Wärmeübertrager als leicht unterkühlte Flüssigkeit.',
+'Die Flüssigkeit wird auf den niedrigeren Druck gedrosselt. Ein Teil verdampft dabei sofort. Das kalte Gemisch strömt erneut in den Verdampfer.']
+function show(k){stage=k;choices('steps',names,k,'show');$('explain').innerHTML='<b>0'+(k+1)+' · '+names[k]+'</b><br>'+notes[k];readings()}
+function sat(t,c){return c?10**(4.53678-1149.36/(t+273.15+24.906)):10**(3.98292-819.296/(t+273.15-24.417))}
+function preset(a,b){$('ev').value=a;$('co').value=b;readings()}
+function readings(){
+let a=+$('ev').value,b=+$('co').value,p=sat(a,false),q=sat(b,true)
+$('evT').textContent=a+' °C';$('coT').textContent=b+' °C'
+$('suction').textContent=a+5+' °C';$('liquid').textContent=b-3+' °C'
+$('gauges').innerHTML=[['Niederdruck',fmt(p,2)+' bar abs.'],['Hochdruck',fmt(q,2)+' bar abs.'],['Druckverhältnis',fmt(q/p,2)+' : 1'],['Temperaturhub',b-a+' K']].map(([t,v])=>'<div><span>'+t+'</span><strong>'+v+'</strong></div>').join('')
+$('result').textContent='Der Verdichter überbrückt einen Druckunterschied von '+fmt(q-p,2)+' bar. Senke die Verdampfungstemperatur bei gleicher Verflüssigungstemperatur. Das Druckverhältnis steigt. Ein höherer Temperaturhub erfordert in der Regel mehr Arbeit je abgegebener Wärmemenge.'
+$('bars').innerHTML=[p,q].map((v,i)=>txt(86,49+i*58,i?'Hochdruck':'Niederdruck')+rect(162,30+i*58,500,24,'#345565')+rect(162,30+i*58,20*v,24,i?red:blue)+txt(736,49+i*58,fmt(v,2)+' bar')).join('')+[0,5,10,15,20,25].map(x=>txt(162+x*20,150,x)).join('')
+let s=''
+for(let [i,d,c,label,x,y] of [[0,'M150 123V64H327',blue,'Dampf →',244,37],[1,'M533 64H710V123',red,'Heißgas →',620,37],[2,'M710 267V333H530',gold,'← Flüssigkeit',633,376],[3,'M330 333H150V267',mint,'← Gemisch',228,376]]){
+s+=path(d,c,13)+path(d,'white',i===2?7:4,'flow').replace('class="flow"','class="flow" style="stroke-dasharray:'+['2 22','3 21','8 4','2 6 6 10'][i]+';animation-duration:'+(stage===i?'1':'2.4')+'s"')+txt(x,y,label)}
+for(let [i,x,y,t,u] of [[0,150,195,a+' °C',fmt(p,2)+' bar abs.'],[1,430,64,'Druck ↑',''],[2,710,195,b+' °C',fmt(q,2)+' bar abs.'],[3,430,333,'Druck ↓','']]){
+let h=i%2?88:144
+s+='<g class="'+(stage===i?'focus':'')+'">'+rect(x-103,y-h/2,206,h,stage===i?'#006c62':'#254859',16)+txt(x,y-h/2+31,names[i],'strong')+txt(x,y+15,t)+txt(x,y+47,u)+'</g>'}
+$('loop').innerHTML=s+txt(429,151,'Kältemittel R290','strong')+txt(429,187,'Luft → Kältemittel')+txt(429,216,'Kältemittel → Wasser')+txt(429,258,'Hub '+(b-a)+' K','strong') }
+const pi=Math.PI
+function spiral(rot){
+let d='';for(let i=0;i<=230;i++){let t=1.1+i*.071;let x=7.65*(Math.cos(t)+t*Math.sin(t)),y=7.65*(Math.sin(t)-t*Math.cos(t));d+=(i?'L':'M')+(rot*x).toFixed(2)+' '+(rot*y).toFixed(2)}
+return d}
+const fixedS=spiral(1),moveS=spiral(-1)
+function machine(k){kind=k;choices('kinds',['Hubkolben · Längsschnitt','Scroll · Querschnitt'],k,'machine')
+$('motorNote').innerHTML=k?'<b>Warum dreht die zweite Spirale nicht mit?</b><p>Die bewegliche Spirale umläuft die feste mit gleichbleibender Orientierung. Zwischen beiden entstehen Gastaschen. Sie wandern von außen nach innen und werden kleiner. In der Mitte verlässt der verdichtete Dampf das Spiralenpaar.</p>':'<b>Was machen die Ventile?</b><p>Beim Abwärtshub wächst der Raum über dem Kolben. Sinkt sein Druck ausreichend, öffnet das Saugventil. Beim Aufwärtshub schließen die Ventile zunächst. Übersteigt der Zylinderdruck den Druck am Ausgang, öffnet das Druckventil. Ein kleiner Rest Dampf dehnt sich beim nächsten Abwärtshub wieder aus.</p>'
+$('caption').textContent=k?'Türkis · feste Spirale　 Orange · umlaufende Spirale　 Heller Punkt · Austritt':'Türkis · Ansaugseite　 Orange · Druckseite　 Grau · Kolben, Pleuel und Kurbelwelle'
+renderMotor()}
+function renderMotor(){
+let t=angle*pi/180,x=Math.sin(t),y=Math.cos(t),s=''
+if(!kind){
+let cx=235+48*x,cy=302-48*y,py=cy-Math.sqrt(128**2-(48*x)**2),intake=angle>32&&angle<180,out=angle>304
+s=path('M42 41H190V92',mint,17)+path('M280 92V41H420',red,17)+rect(131,86,208,183,'#8fa2a8')+rect(147,92,176,179,'#173a49',1)+rect(147,94,176,py-112,intake? '#187e76':out?'#c45335':'#866246',0)
+s+=path('M168 94l44 '+(intake?13:0),mint,6)+path('M258 87l44 '+(out?-14:0),red,6)+dot(235,302,59,'#335666')+dot(235,302,10,'#b3c9ce')+path('M235 302L'+cx+' '+cy,'#8fa6ab',24)+path('M'+cx+' '+cy+'L235 '+py,'#dedfd9',15)+dot(cx,cy,9,'#173445')+rect(148,py-18,174,42,'#e1e9e9',4)+rect(149,py-11,172,4,'#627e86')+dot(235,py+4,10,'#28414c')+txt(86,23,'Einlass')+txt(385,23,'Auslass')+txt(543,107,intake?'Ansaugen':out?'Ausstoßen':angle<=32?'Rückexpansion':'Verdichten','strong')+txt(543,153,intake?'Kolben sinkt ↓':angle<=32?'Restgas dehnt sich aus':'Kolben steigt ↑')+txt(543,207,'Saugventil · '+(intake?'offen':'zu'))+txt(543,242,'Druckventil · '+(out?'offen':'zu'))+txt(543,310,'Kurbelwelle ↻')
+}else{s='<g transform="translate(218 185)">'+dot(0,0,158,'#244754')+path(fixedS,mint,10)+'<g transform="translate('+14*x+' '+14*y+')">'+path(moveS,red,10)+'</g>'+dot(0,0,7,'white')+'</g>'+txt(545,78,'Ansaugen am Rand','strong')+txt(545,122,'Taschen werden kleiner')+txt(545,172,'Austritt in der Mitte')+path('M436 182H387L239 185','#f8f2d8',1)+dot(546,261,40,'#355b66')+dot(546+35*x,261+35*y,9,red)+txt(546,339,'Bahn des Exzenters')}
+$('machine').innerHTML=s;$('angle').textContent=Math.floor(angle)+'°';$('wheel').value=Math.floor(angle);$('play').textContent=spin&&!paused?'Anhalten':'Bewegung starten'}
+function runMotor(){if(paused){paused=false;syncPause();spin=true}else spin=!spin;renderMotor()}
+function turnBy(v){spin=false;angle=(angle+v)%360;renderMotor()}
+function manual(){spin=false;angle=+$('wheel').value;renderMotor()}
+let ice=0,phase=0,tick=0,dew=0,metal=0,frost=false
+function weather(a,h){$('air').value=a;$('hum').value=h;resetIce()}
+function resetIce(){
+let a=+$('air').value,h=+$('hum').value,z=Math.log(h/100)+17.62*a/(243.12+a)
+metal=a-6;dew=243.12*z/(17.62-z);frost=metal<0&&metal<dew
+$('airO').textContent=a+' °C';$('humO').textContent=h+' %'
+ice=0;phase=0;tick=0;iceRun=false;paintIce()}
+function iceStep(){
+if(phase===0&&frost){ice+=10;if(ice>=80)phase=1}
+else if(phase===1)phase=2
+else if(phase===2){ice=Math.max(0,ice-10);if(!ice)phase=3}
+else if(phase===3)phase=4
+else if(phase===4){phase=0;iceRun=false}
+paintIce()}
+function autoIce(){if(paused){paused=false;syncPause()}iceRun=!iceRun;tick=0;paintIce()}
+function thawNow(){iceRun=false;phase=1;tick=0;paintIce()}
+function paintIce(){
+let heat=phase===0||phase===4,rev=phase===2
+$('auto').disabled=!frost;$('auto').textContent=iceRun?'Ablauf anhalten':'Ablauf starten';$('thaw').disabled=phase!==0||ice===0
+let s=rect(23,35,304,201,'#294c59',17)+dot(147,137,81,'#0b2531')+'<g class="'+(heat?'freeze':'')+'">'
+for(let j=0;j<5;j++)s+='<path d="M147 137Q102 105 145 65Q175 99 147 137" fill="#94c2c8" transform="rotate('+j*72+' 147 137)"/>'
+s+='</g>'+dot(147,137,12,mint)
+for(let j=0;j<7;j++){let x=243+j*11;s+=rect(x,54,5,163,rev?red:'#85a6b0',2);if(ice)s+=rect(x-2,217-ice*2,9,ice*2,'#d7f4ff',3)}
+s+=txt(175,25,'Außenwärmeübertrager')+txt(175,269,heat?'Ventilator läuft':'Ventilator steht')+rect(636,52,153,172,'#375c6d',17)+txt(713,109,'Heizwasser','strong')+txt(713,161,heat?'nimmt auf':rev?'gibt ab':'Übergang')
+if(heat||rev){let d=rev?'M629 135H340':'M340 135H629';s+=path(d,rev?red:mint,12)+path(d,'white',4,'flow')+txt(484,103,rev?'← Wärme nach außen':'Wärme ins Haus →')}
+s+=txt(488,191,'Reifindex · '+ice+' / 100')+rect(386,211,200,11,'#406274')+rect(386,211,2*ice,11,'#d7f4ff')
+$('icePic').innerHTML=s
+$('iceState').textContent=['Heizen','Umschalten','Abtauen','Abtropfen','Wiederanlauf'][phase]+' · Taupunkt ca. '+fmt(dew)+' °C · Lamelle im Heizbetrieb ca. '+metal+' °C'
+$('iceExplain').textContent=[frost?'Reifbildung möglich. Starte den Ablauf oder gehe schrittweise vor. Bei Index 80 beginnt die automatische Umschaltung.':'Unter diesen Modellbedingungen bildet sich kein Reif. Wähle das feuchte Beispiel zum Vergleich.','Der Ventilator stoppt. Das Umschaltventil ändert die Verbindung zwischen Verdichter und Wärmeübertragern.','Der Außenwärmeübertrager ist jetzt der Verflüssiger. Heißgas gibt Wärme ab. Der Reif schmilzt.','Zeit für den Wasserablauf. In dieser symbolischen Zwischenphase ist kein Wärmefluss eingezeichnet.','Die Anlage schaltet auf Heizbetrieb zurück. Der Außenwärmeübertrager nimmt wieder Wärme auf.'][phase]}
+function syncPause(){document.body.classList.toggle('paused',paused);$('pause').textContent=paused?'Animationen fortsetzen':'Animationen pausieren'}
+function pauseAll(){paused=!paused;syncPause();renderMotor()}
+let qs=[
+['Warum kann die Wärmepumpe aus 2 °C kalter Luft Energie aufnehmen?','Das Kältemittel verdampft bei noch niedrigerer Temperatur.','Die Luft muss vorher 35 °C erreichen.',0,'Wärme fließt vom wärmeren zum kälteren Stoff.'],
+['Was erreicht im normalen Heizbetrieb den Verdichter?','Flüssiges Heizwasser','Leicht überhitzter Kältemitteldampf',1,'Der Verdampfer liefert Dampf an die Saugseite.'],
+['Welche Drücke gehören in das Druckverhältnis?','Absolutdrücke','Manometerüberdrücke',0,'Beide Drücke müssen auf das Vakuum bezogen sein.'],
+['Was verändert sich bei der aktiven Abtauung?','Der Verdichter läuft rückwärts.','Die Wärmeübertrager tauschen ihre Aufgaben.',1,'Das Umschaltventil leitet Heißgas nach außen.']]
+let question=0
+function ask(){let r=qs[question];$('quiz').innerHTML='<b>Frage '+(question+1)+' / 4</b><h3>'+r[0]+'</h3><button onclick="check(0)">'+r[1]+'</button><button onclick="check(1)">'+r[2]+'</button>';$('answer').textContent='Wähle eine Antwort.'}
+function check(k){let q=qs[question];$('answer').innerHTML=(k===q[3]?'✓ Richtig. ':'Versuche es erneut. ')+q[4]+(k===q[3]?'<br><button onclick="question=(question+1)%4;ask()">'+(question===3?'Alle vier gelöst · Noch einmal':'Weiter →')+'</button>':'')}
+show(0);machine(0);resetIce();syncPause();ask()
+setInterval(()=>{if(paused||document.hidden)return;if(spin){angle=(angle+3)%360;renderMotor()}if(iceRun&&++tick>=24){tick=0;iceStep()}},42)
+</script></html>
