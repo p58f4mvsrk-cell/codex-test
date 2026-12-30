@@ -11,7 +11,7 @@
 </style>
 <section id="academy"><a class="jump" href="#library">Zur Fachbibliothek ↓</a><small>HEIZUNGSHYDRAULIK　 /　 ENTWURF 01</small><h1>Unser Heizraum</h1>
 <p>Ganz oben erwärmt die Frischwasserstation Trinkwasser. Darunter versorgt eine Pumpengruppe die Heizkörper direkt. Unten mischt die zweite Gruppe Rücklaufwasser für die Fußbodenheizung bei. Wähle eine Nummer oder verfolge einen Heizkreis.</p>
-<a class="active" href="#friwa">Musterkapitel Frischwasserstation ↓</a> <a href="#waterLab">Dusche simulieren ↓</a> <a href="#eco">Heizkosten vergleichen ↓</a><div id="scene"><svg viewBox="0 -226 1140 831" aria-label="Heizraum mit acht Baugruppen und zwei getrennten Heizkreisen" xmlns="http://www.w3.org/2000/svg">
+<a class="active" href="#friwa">Musterkapitel Frischwasserstation ↓</a> <a href="kaeltekreislauf.html">Kältekreislauf →</a> <a href="#waterLab">Dusche simulieren ↓</a> <a href="#eco">Heizkosten vergleichen ↓</a><div id="scene"><svg viewBox="0 -226 1140 831" aria-label="Heizraum mit acht Baugruppen und zwei getrennten Heizkreisen" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="gridR" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#264959" fill="none"/></pattern>
 <linearGradient id="steel"><stop stop-color="#809ca7"/><stop offset=".25" stop-color="#f6fcf9"/><stop offset=".8" stop-color="#bdd1d4"/><stop offset="1" stop-color="#73929c"/></linearGradient>
@@ -420,7 +420,7 @@ let [name,body,link]=parts[j],extra=''
 if(j===0){
 extra='<div class="tree"><b>Erzeuger auswählen</b><br>'+branch(sources,source,'setSource')
 if(source>=0)extra+='<p>'+sources[source][1]+'</p>'
-if(source===0){extra+='<b>Wärmepumpe · Wärmequelle oder Speichersystem</b><br>'+branch(pumps,variant,'setVariant')
+if(source===0){extra+='<a id="kaltLink" href="kaeltekreislauf.html" style="display:block;background:#075e5a;color:white;padding:15px 18px;border-radius:12px;text-decoration:none;margin:12px 0 18px"><strong style="font-size:19px">Kältekreislauf entdecken →</strong><br>Vier Stationen · Verdichter im Schnitt · Druck und Temperatur · Abtauung simulieren</a><b>Wärmepumpe · Wärmequelle oder Speichersystem</b><br>'+branch(pumps,variant,'setVariant')
 if(variant>=0)extra+='<aside><b>Wärmeerzeuger › Wärmepumpe › '+pumps[variant][0]+'</b><br>'+pumps[variant][1]+'</aside>'}
 extra+='</div>'}
 extra+=buildD(j);if(j===7)extra+='<a href="#friwa"><b>Zum vollständigen Musterkapitel mit neun Abschnitten ↓</b></a>';extra+='<details><summary>Weiteres Rechenbeispiel · '+examples[j][0]+'</summary><aside><b>'+examples[j][0]+'</b><p>'+examples[j][1]+'</p>'+examples[j][2]+'</aside></details><a href="#waterLab">Zapfung simulieren ↓</a><a href="#eco">Energiekosten vergleichen ↓</a><br>'
